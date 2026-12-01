@@ -194,6 +194,7 @@
       if (hasGsap) setTimeout(() => ScrollTrigger.refresh(), 650);
     });
     const tabs = document.querySelector('[data-faq-tabs]');
+    if (!tabs) return;
     tabs.addEventListener('click', (e) => {
       const tab = e.target.closest('button');
       if (!tab) return;

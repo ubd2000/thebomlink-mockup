@@ -384,5 +384,5 @@
   initSubnav();
 
   window.TB = { fmt, toast, reduceMotion, hasGsap, scrollToTarget, bindForm };
-  window.addEventListener('load', () => { if (hasGsap) ScrollTrigger.refresh(); });
+  window.addEventListener('load', () => { if (hasGsap) { ScrollTrigger.sort(); ScrollTrigger.refresh(); } });
 })();

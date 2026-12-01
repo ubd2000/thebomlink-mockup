@@ -57,6 +57,25 @@
   .why__row p { grid-column: 2; }
 }
 
+/* 메인에 추가된 섹션 공통: 더보기 버튼 줄 */
+.more { margin-top: clamp(32px, 4vw, 52px); }
+/* 운영 실적 · 인증 */
+.proof__stats { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-dark); }
+.proof__stats > div { padding: clamp(24px, 2.8vw, 40px) clamp(14px, 1.8vw, 28px) clamp(24px, 2.8vw, 40px) 0; border-bottom: 1px solid var(--line-dark); }
+.proof__stats > div + div { padding-left: clamp(14px, 1.8vw, 28px); border-left: 1px solid var(--line-dark); }
+.proof__stats dt { color: var(--muted-dark); font-size: 15.5px; }
+.proof__stats dd { margin-top: clamp(28px, 4vw, 60px); font-size: clamp(40px, 5.4vw, 86px); font-weight: 800; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }
+.proof__stats dd small { font-size: .3em; font-weight: 600; letter-spacing: -.01em; margin-left: .2em; color: #ff6a64; }
+.proof__certs { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
+.proof__certs li { aspect-ratio: 3 / 4.2; border-radius: 12px; overflow: hidden; background: #fff; transition: transform .6s var(--ease); }
+.proof__certs li:hover { transform: translateY(-10px) scale(1.04); }
+.proof__certs img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+@media (max-width: 1080px) {
+  .proof__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof__stats > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .proof__certs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 .sec-head { display: grid; gap: 20px; margin-bottom: clamp(40px, 5vw, 72px); }
 
 /* 문제점: 고정 후 카드가 한 장씩 쌓인다 */
