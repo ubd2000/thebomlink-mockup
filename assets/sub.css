@@ -89,7 +89,7 @@
 .bar__fill { border-radius: 18px 18px 0 0; transform-origin: bottom; background: #3a3b3e; }
 .bar--after .bar__fill { background: var(--red); }
 .bar__val { font-weight: 700; font-size: clamp(15px, 1.4vw, 19px); }
-.bar__name { color: var(--muted-dark); font-size: 14.5px; padding-top: 12px; border-top: 1px solid var(--line-dark); }
+.bar__name { min-height: calc(3.3em + 12px); color: var(--muted-dark); font-size: 14.5px; padding-top: 12px; border-top: 1px solid var(--line-dark); }
 .effect__sum { margin-top: 28px; font-size: clamp(22px, 2.3vw, 32px); font-weight: 700; letter-spacing: -.03em; line-height: 1.35; }
 .effect__sum b { color: #ff6a64; }
 
@@ -313,3 +313,6 @@
   .detail__nav a { grid-template-columns: 64px 1fr; }
   .detail__nav a i { display: none; }
 }
+
+/* 그래프 라벨이 3줄로 넘어가는 좁은 화면에서도 두 막대의 바닥선을 맞춘다 */
+@media (max-width: 720px) { .bar__name { min-height: calc(4.95em + 12px); } }
