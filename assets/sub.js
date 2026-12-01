@@ -6,18 +6,38 @@
   const CERT_INTERVAL_MS = 3500;
   const PARTICLE_COUNT = 70;
 
-  /* 회사소개: 좌측 고정 목차 활성화 + 연혁 연도 강조 */
+  /* 회사소개: 좌측 고정 영역이 현재 구간(제목, 연도, 진행선)을 따라간다 */
   function initSplit() {
-    const links = [...document.querySelectorAll('.split__nav a')];
-    if (!links.length || !hasGsap) return;
+    const side = document.querySelector('.split__side');
+    if (!side || !hasGsap) return;
+    const links = [...side.querySelectorAll('.split__nav a')];
+    const swaps = [...side.querySelectorAll('[data-title], [data-aux]')];
+    const yearAux = side.querySelector('[data-aux="history"]');
+    const nav = side.querySelector('.split__nav');
+
+    const activate = (id) => {
+      side.dataset.active = id;
+      links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id));
+      swaps.forEach((node) => node.classList.toggle('is-active', (node.dataset.title || node.dataset.aux) === id));
+    };
     links.forEach((a) => {
+      const id = a.getAttribute('href').slice(1);
       ScrollTrigger.create({
-        trigger: a.getAttribute('href'), start: 'top 50%', end: 'bottom 50%',
-        onToggle: (self) => { if (self.isActive) links.forEach((l) => l.classList.toggle('is-active', l === a)); },
+        trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',
+        onToggle: (self) => { if (self.isActive) activate(id); },
       });
     });
+    ScrollTrigger.create({
+      trigger: '.split__body', start: 'top 50%', end: 'bottom 50%',
+      onUpdate: (self) => nav.style.setProperty('--p', self.progress),
+    });
+
     document.querySelectorAll('.tl-year').forEach((year) => {
-      ScrollTrigger.create({ trigger: year, start: 'top 62%', end: 'bottom 38%', toggleClass: 'is-on' });
+      const label = year.querySelector('h3').textContent;
+      ScrollTrigger.create({
+        trigger: year, start: 'top 55%', end: 'bottom 55%', toggleClass: 'is-on',
+        onToggle: (self) => { if (self.isActive) yearAux.textContent = label; },
+      });
       if (animated) {
         gsap.from(year.querySelectorAll('li'), {
           opacity: 0, x: 30, duration: 0.9, ease: 'expo.out', stagger: 0.07,
@@ -33,6 +53,7 @@
     if (!root) return;
     const view = root.querySelector('.certs__view img');
     const thumbs = [...root.querySelectorAll('.certs__thumbs button')];
+    const countAux = document.querySelector('[data-aux="cert"]');
     let index = 0;
     let timer = null;
 
@@ -40,6 +61,7 @@
       index = (next + thumbs.length) % thumbs.length;
       const src = thumbs[index].querySelector('img').getAttribute('src');
       thumbs.forEach((t, i) => t.classList.toggle('is-active', i === index));
+      if (countAux) countAux.textContent = (index + 1) + ' / ' + thumbs.length;
       const swap = () => { view.src = src; view.alt = `인증서 ${index + 1}`; };
       if (!animated) { swap(); return; }
       gsap.timeline()

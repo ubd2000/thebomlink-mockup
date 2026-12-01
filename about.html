@@ -22,12 +22,26 @@
     </div>
   </section>
 
-  <!-- 1. 회사소개: 좌측 고정, 우측만 스크롤 -->
+  <nav class="subnav subnav--narrow" aria-label="페이지 내 메뉴"><div class="wrap subnav__in">
+    <a href="#ceo" class="is-active">CEO 메세지</a><a href="#history">연혁</a><a href="#cert">인증현황</a>
+  </div></nav>
+
+  <!-- 1. 회사소개: 좌측 고정, 우측만 스크롤. 좌측은 현재 구간(제목, 연도, 인증서 순번)을 보여준다 -->
   <div class="section">
     <div class="wrap split">
-      <aside class="split__side">
+      <aside class="split__side" data-active="ceo">
         <span class="label">About us</span>
-        <h2 class="h-2">기업과 장애인을 연결,<br>함께 성장하고 내일의 가치를<br>‘더’ 보고 ‘더’ 합니다.</h2>
+        <div class="split__titles" aria-hidden="true">
+          <strong data-title="ceo" class="is-active">CEO 메세지</strong>
+          <strong data-title="history">연혁</strong>
+          <strong data-title="cert">인증현황</strong>
+        </div>
+        <div class="split__aux" aria-hidden="true">
+          <span data-aux="ceo" class="is-active split__aux--text">더봄링크㈜ 대표이사 이성원</span>
+          <span data-aux="history" class="num">2026~</span>
+          <span data-aux="cert" class="num">1 / 8</span>
+        </div>
+        <h2 class="split__slogan">기업과 장애인을 연결,<br>함께 성장하고 내일의 가치를<br>‘더’ 보고 ‘더’ 합니다.</h2>
         <nav class="split__nav" aria-label="회사소개 목차">
           <a href="#ceo" class="is-active">CEO 메세지</a>
           <a href="#history">연혁</a>
@@ -36,7 +50,8 @@
       </aside>
 
       <div class="split__body">
-        <section id="ceo" class="ceo" aria-label="CEO 메세지">
+        <section id="ceo" class="ceo" aria-labelledby="ceo-title">
+          <h2 class="h-1 split__heading" id="ceo-title" style="margin-bottom:44px">CEO 메세지</h2>
           <p data-reveal>안녕하세요, 더봄링크㈜ 대표이사 이성원 입니다.</p>
           <p data-reveal>더봄링크㈜는 장애인 고용이 단순한 법적 의무를 넘어 기업의 사회적 책임이자 조직의 경쟁력을 높이는 중요한 가치라는 믿음 아래 사업을 운영하고 있습니다.</p>
           <p data-reveal>급변하는 고용 환경 속에서 많은 기업이 장애인 고용에 대한 현실적인 어려움을 겪고 있기에 더봄링크는 이러한 현장의 고민을 깊이 이해하고 기업에 맞는 장애인 고용부담금 감면 솔루션 제시부터 채용 설계 및 인력 매칭, 직무 적응, 사후 관리에 이르기까지 전 과정을 체계적으로 지원하는 고용대행 서비스를 제공하고 있습니다.</p>
@@ -47,7 +62,7 @@
         </section>
 
         <section id="history" aria-labelledby="history-title">
-          <h2 class="h-1" id="history-title" style="margin-bottom:44px" data-lines><span class="line"><span>연혁</span></span></h2>
+          <h2 class="h-1 split__heading" id="history-title" style="margin-bottom:44px">연혁</h2>
           <div class="timeline">
             <div class="tl-year"><h3 class="num">2026~</h3><ul><li>ISO45001 인증</li><li>더봄링크㈜ 법인설립</li><li>유료직업소개사업 허가 취득</li><li>서울 4지점 개소</li></ul></div>
             <div class="tl-year"><h3 class="num">2025</h3><ul><li>ESG착한경영대상 사회 부문 본상 수상</li><li>본점 사옥 매입 및 확장이전 (금천구, 대륭포스트타워 5차)</li><li>사립전문대학협의회 장애인고용 세미나 진행</li><li>재택근무 업무 관리 프로그램 ‘더봄웍스’ 특허출원</li></ul></div>
@@ -63,7 +78,7 @@
         </section>
 
         <section id="cert" aria-labelledby="cert-title">
-          <h2 class="h-1" id="cert-title" style="margin-bottom:44px" data-lines><span class="line"><span>인증현황</span></span></h2>
+          <h2 class="h-1 split__heading" id="cert-title" style="margin-bottom:44px">인증현황</h2>
           <div class="certs" data-certs data-reveal>
             <div class="certs__view"><img src="assets/img/cert-1.png" alt="인증서 1" width="682" height="964"></div>
             <div class="certs__thumbs" role="tablist" aria-label="인증서 선택">
