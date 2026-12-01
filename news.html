@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News | 더봄링크</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/sub.css">
+</head>
+<body>
+<!-- 4. 고객지원 > News > 상세 (게시판 글 보기) -->
+<main class="detail" data-detail="news">
+  <div class="wrap">
+    <div class="article">
+      <a class="back" href="support.html#news"><i class="ph-bold ph-arrow-left"></i>News 목록</a>
+
+      <div data-found>
+        <header class="detail__head">
+          <div class="detail__meta"><span class="state">News</span><time data-f="date"></time></div>
+          <h1 class="detail__title" data-f="title"></h1>
+        </header>
+        <div class="article__cover" data-f="cover"></div>
+        <div class="article__body" data-f="body"></div>
+        <div class="article__cta">
+          <p>우리 기업에 맞는 고용부담금 감면 방안이 궁금하신가요?</p>
+          <a class="btn btn--red" href="index.html#contact">무료 진단 신청하기 <i class="ph-bold ph-arrow-right"></i></a>
+        </div>
+        <nav class="detail__nav" aria-label="이전글 다음글" data-f="nav"></nav>
+        <div class="detail__list"><a class="btn btn--line" href="support.html#news">목록으로</a></div>
+      </div>
+
+      <div class="notfound" data-notfound hidden>
+        <h1 class="h-1">게시글을 찾을 수 없습니다.</h1>
+        <p class="lead">삭제되었거나 주소가 잘못된 게시글입니다.</p>
+        <a class="btn btn--ink" href="support.html#news">News 목록으로</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/detail.js"></script>
+</body>
+</html>
