@@ -10,7 +10,7 @@
 .hero__slides { display: grid; }
 .hero__slide { grid-area: 1 / 1; visibility: hidden; }
 .hero__slide.is-active { visibility: visible; }
-.hero__title { font-size: clamp(40px, 5.5vw, 88px); font-weight: 700; line-height: 1.14; letter-spacing: -.04em; }
+.hero__title { font-size: clamp(31px, 5vw, 78px); font-weight: 700; line-height: 1.14; letter-spacing: -.04em; }
 .hero__sub { margin-top: 26px; font-size: clamp(17px, 1.5vw, 22px); color: rgba(255, 255, 255, .82); max-width: 30em; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 
