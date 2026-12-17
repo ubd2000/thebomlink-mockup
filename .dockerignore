@@ -1,0 +1,8 @@
+# 이미지에 넣지 않을 것들
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+serve.json
+*.md
