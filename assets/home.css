@@ -66,6 +66,8 @@
 .proof__stats dt { color: var(--muted-dark); font-size: 15.5px; }
 .proof__stats dd { margin-top: clamp(28px, 4vw, 60px); font-size: clamp(40px, 5.4vw, 86px); font-weight: 800; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }
 .proof__stats dd small { font-size: .3em; font-weight: 600; letter-spacing: -.01em; margin-left: .2em; color: #ff6a64; }
+/* 숫자 앞에 붙는 말(예: 평균). 단위와 달리 흰색으로 두고 숫자 쪽에 여백을 둔다 */
+.proof__stats dd .proof__pre { margin: 0 .3em 0 0; color: #fff; }
 .proof__certs { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
 .proof__certs li { aspect-ratio: 3 / 4.2; border-radius: 12px; overflow: hidden; background: #fff; transition: transform .6s var(--ease); }
 .proof__certs li:hover { transform: translateY(-10px) scale(1.04); }
